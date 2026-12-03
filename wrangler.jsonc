@@ -1,0 +1,6 @@
+{
+  "name": "ai-loop-synth-studio",
+  "compatibility_date": "2026-12-03",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "ai-loop-synth-studio.c0uki.com", "custom_domain": true }]
+}
