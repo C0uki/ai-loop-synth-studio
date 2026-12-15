@@ -60,8 +60,30 @@
         <button id="closeEditorBtn" type="button" class="btn ghost">閉じる</button>
       </div>
     </div>
-    <p class="muted caption editor-help">クリックで音を置く（右へドラッグで長く）／ 音をドラッグで移動／ 音の右端をドラッグで長さ変更／ Alt を押しながらドラッグで複製／ Shift+ドラッグで複数の音を選び（Shift+クリックで1音ずつ追加・解除、Ctrl+A で全部）。選んだ音は、どれかをつかんでドラッグでまとめて移動／右端で長さ／Alt でまとめて複製／←→で左右へ／Alt+←→で長さを短く・長く（Shift で1拍ずつ）。Ctrl+C → 置きたい場所で Ctrl+V でコピペ（選ばずに音の上で Ctrl+C なら1音）／ そのままクリック、または Delete キー（選択中の音、選ばなければカーソルの下の音）で消す／ ↑↓キーで音の高さを変える（Shift で1オクターブ）／ PageUp・PageDown で音を強く・弱く（濃いほど強い）／ Shift+←で速く、Shift+→でゆっくり（選んだ音、選ばなければ全部の音を詰める・広げる）／ Ctrl+Z で元に戻す（Ctrl+Shift+Z でやり直し）</p>
-    <canvas id="editorCanvas" class="editor-canvas" aria-label="フレーズの打ち込み（ピアノロール）"></canvas>
+    <div class="editor-tabs" role="tablist">
+      <button id="editorTabEdit" type="button" class="btn" role="tab" aria-selected="true" aria-controls="editorViewEdit">編集</button>
+      <button id="editorTabKeys" type="button" class="btn" role="tab" aria-selected="false" aria-controls="editorViewKeys">ショートカット</button>
+    </div>
+    <div id="editorViewEdit" role="tabpanel">
+      <p class="muted caption editor-help">クリックで置く・消す ／ ドラッグで移動 ／ 右端で長さ変更 ／ Ctrl+Z で元に戻す</p>
+      <canvas id="editorCanvas" class="editor-canvas" aria-label="フレーズの打ち込み（ピアノロール）"></canvas>
+    </div>
+    <dl id="editorViewKeys" class="editor-keys" role="tabpanel" hidden>
+      <dt><kbd>右へドラッグ</kbd></dt><dd>長い音を置く</dd>
+      <dt><kbd>Alt+ドラッグ</kbd></dt><dd>複製</dd>
+      <dt><kbd>Shift+ドラッグ</kbd></dt><dd>範囲を選択</dd>
+      <dt><kbd>Shift+クリック</kbd></dt><dd>1音ずつ選択・解除</dd>
+      <dt><kbd>Ctrl+A</kbd></dt><dd>全部選択</dd>
+      <dt><kbd>選んだ音をドラッグ</kbd></dt><dd>まとめて移動（右端で長さ、Alt で複製）</dd>
+      <dt><kbd>Ctrl+C / Ctrl+V</kbd></dt><dd>コピー / カーソルの位置に貼り付け</dd>
+      <dt><kbd>Delete</kbd></dt><dd>消す</dd>
+      <dt><kbd>← →</kbd></dt><dd>左右に移動</dd>
+      <dt><kbd>Alt+← →</kbd></dt><dd>長さ変更（Shift で1拍ずつ）</dd>
+      <dt><kbd>↑ ↓</kbd></dt><dd>高さ変更（Shift で1オクターブ）</dd>
+      <dt><kbd>PageUp / PageDown</kbd></dt><dd>強く / 弱く</dd>
+      <dt><kbd>Shift+← →</kbd></dt><dd>速く / ゆっくり（選んでいなければ全部の音）</dd>
+      <dt><kbd>Ctrl+Shift+Z</kbd></dt><dd>やり直し</dd>
+    </dl>
   </section>
 
   <main class="page">

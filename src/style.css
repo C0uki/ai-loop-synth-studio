@@ -235,6 +235,11 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
 .editor-tempo input { width: 110px; }
 .editor-tempo .num { min-width: 66px; text-align: right; }
 .editor-help { margin: 0 0 10px; line-height: 1.6; }
+.editor-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.editor-tabs .btn[aria-selected='true'] { background: var(--blue); color: #fff; }
+.editor-keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 13px; }
+.editor-keys dd { margin: 0; color: var(--label-secondary); }
+.editor-keys kbd { font-family: var(--mono); font-size: 12px; font-weight: 700; }
 .popover-head .editor-actions .btn { margin-left: 0; }
 .editor-canvas { display: block; width: 100%; min-width: 0; max-width: 100%; height: min(380px, 52vh); border-radius: 12px; background: var(--inset); touch-action: none; cursor: crosshair; }
 .guide-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }

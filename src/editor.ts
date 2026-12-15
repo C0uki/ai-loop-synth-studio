@@ -231,14 +231,26 @@ function open(): void {
   lo = Math.min(60, ...midis);
   hi = Math.max(83, ...midis);
   panel().removeAttribute('hidden');
+  showTab(false);
   requestAnimationFrame(draw);
 }
 
 const close = (): void => panel().setAttribute('hidden', '');
 
+/** 「編集」と「ショートカット」のタブを切り替える。 */
+function showTab(keys: boolean): void {
+  $('editorViewEdit').hidden = keys;
+  $('editorViewKeys').hidden = !keys;
+  $('editorTabEdit').setAttribute('aria-selected', String(!keys));
+  $('editorTabKeys').setAttribute('aria-selected', String(keys));
+  if (!keys) draw(); // 隠れている間は大きさが 0 なので、戻ったときに描き直す
+}
+
 export function initEditor(): void {
   $('editPhraseBtn').addEventListener('click', open);
   $('closeEditorBtn').addEventListener('click', close);
+  $('editorTabEdit').addEventListener('click', () => showTab(false));
+  $('editorTabKeys').addEventListener('click', () => showTab(true));
   $('editorClearBtn').addEventListener('click', () => {
     state.phraseNotes = [];
     selected.clear();
